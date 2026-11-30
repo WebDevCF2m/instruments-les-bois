@@ -20,8 +20,10 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - Poste de dev : PHP 8.4 minimum, Composer et Symfony CLI aussi installés dans WSL pour l'outillage local ; le projet s'exécute toujours dans Docker (commandes via `docker compose exec php`, pas de `symfony serve`) (2026-11-27).
 - Traçabilité : la session principale (jamais un sous-agent) rédige une fiche `documentation-dev/` par action ou enchaînement, selon `_modele.md`, à partir des comptes rendus « Fin de mission » normalisés des agents ; `redacteur-docs` se limite à `docs/` et `README.md` (2026-11-30).
 
+- Famille d'instruments : **bois à anche simple**, principalement clarinettes et saxophones (source : README) (2026-11-30).
+- Public cible : passionnés de musique et acheteurs d'instruments d'exception ; vente d'instruments et du matériel associé (source : README) (2026-11-30).
+- Langues de la future traduction : anglais et néerlandais (source : README) (2026-11-30).
+
 ## Points ouverts
 
-- Famille d'instruments de musique : **à définir** (`[VOTRE CHOIX]` dans le README) — ne pas inventer.
-- Public cible : **à définir** — ne pas inventer.
-- Langues étrangères de la future traduction : **à définir**.
+- Aucun pour l'instant.
