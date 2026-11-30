@@ -4,13 +4,13 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-2026-11-30, branche `feature/02-docker-with-devops` : étape 1 de `PLAN.md` terminée (stack Docker démarrée et vérifiée). Prochaine étape : étape 2, squelette Symfony 7.4 `--webapp` dans le conteneur `php` (agent `dev-symfony`), puis revérifier avec `verificateur` (lints et PHPUnit étaient non exécutables à l'étape 1).
+2026-11-30, branche `feature/03-install-.dev-symfony` : étape 2 de `PLAN.md` terminée (squelette Symfony 7.4.25 `--webapp`, PHP 8.5.13, connecté à MariaDB et Mailpit ; `verificateur` OK, 0 test PHPUnit ; fiche `documentation-dev/2026-11-30_16-28_Etape-2-squelette-Symfony.md`). Squelette **non encore committé** à cette date (commit proposé dans la fiche). Avant l'étape 3, trancher les 3 « Points ouverts » (contrainte PHP de `composer.json`, `strict_types` des fichiers de recettes, `APP_SECRET` de `.env.dev`). Prochaine étape : étape 3, installation des bundles (agent `dev-symfony`), sur une nouvelle branche après `/clear`.
 
 ## À faire
 
 - [x] Créer la stack Docker de dev (`compose.yaml` : `nginx`, `php` 8.5-fpm, `database` MariaDB 11.4, `phpmyadmin`, `mailer` Mailpit) — agent `devops` (2026-11-30)
 - [ ] Épingler la version de l'image Mailpit (actuellement `axllent/mailpit:latest`)
-- [ ] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony`
+- [x] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony` (2026-11-30)
 - [ ] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry)
 - [ ] Rédiger `docs/devops/docker-setup.md` et `docs/architecture/overview.md` — agent `redacteur-docs`
 - [ ] Mettre en place la CI GitHub Actions (préproduction)
@@ -28,4 +28,6 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Points ouverts
 
-- Aucun pour l'instant.
+- `composer.json` exige `"php": ">=8.2"` (valeur du squelette) : l'aligner sur `>=8.5` (CLAUDE.md §2.2) ? (2026-11-30)
+- `public/index.php` et `config/*.php` (fichiers de recettes Flex) n'ont pas `declare(strict_types=1);` : les ajouter ou les tolérer comme fichiers générés ? (2026-11-30)
+- `.env.dev` (committable, recette Flex standard) contient un `APP_SECRET` de dev aléatoire : à valider avant commit (2026-11-30).
