@@ -4,12 +4,12 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-2026-11-30, branche `feature/01-claude-first-tests` : étape 0 de `PLAN.md` terminée (instruments, public cible, langues). Prochaine étape : étape 1, stack Docker (agent `devops`).
-
+2026-11-30, branche `feature/02-docker-with-devops` : étape 1 de `PLAN.md` terminée (stack Docker démarrée et vérifiée). Prochaine étape : étape 2, squelette Symfony 7.4 `--webapp` dans le conteneur `php` (agent `dev-symfony`), puis revérifier avec `verificateur` (lints et PHPUnit étaient non exécutables à l'étape 1).
 
 ## À faire
 
-- [ ] Créer la stack Docker de dev (`compose.yaml` : `nginx`, `php` 8.5-fpm, `database` MariaDB 11.4, `phpmyadmin`, `mailer` Mailpit) — agent `devops`
+- [x] Créer la stack Docker de dev (`compose.yaml` : `nginx`, `php` 8.5-fpm, `database` MariaDB 11.4, `phpmyadmin`, `mailer` Mailpit) — agent `devops` (2026-11-30)
+- [ ] Épingler la version de l'image Mailpit (actuellement `axllent/mailpit:latest`)
 - [ ] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony`
 - [ ] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry)
 - [ ] Rédiger `docs/devops/docker-setup.md` et `docs/architecture/overview.md` — agent `redacteur-docs`
@@ -24,6 +24,7 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - Famille d'instruments : **bois à anche simple**, principalement clarinettes et saxophones (source : README) (2026-11-30).
 - Public cible : passionnés de musique et acheteurs d'instruments d'exception ; vente d'instruments et du matériel associé (source : README) (2026-11-30).
 - Langues de la future traduction : anglais et néerlandais (source : README) (2026-11-30).
+- Docker : conteneur `php` exécuté en `www-data` aligné sur UID/GID 1000 (fichiers générés appartenant à l'utilisateur WSL) ; `imagick` écarté (support PHP 8.5 incertain), `gd` suffit pour LiipImagine ; identifiants `DB_*` de dev par défaut dans `compose.yaml`, surchargeables (`.env.docker.example`) (2026-11-30).
 
 ## Points ouverts
 
