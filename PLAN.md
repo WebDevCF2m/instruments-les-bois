@@ -23,7 +23,7 @@ Ces choix bloquent la suite du projet (modèle de données, fixtures, textes) : 
 - [x] Lister les **langues étrangères** de la future traduction : anglais et néerlandais.
 - [x] Reporter ces décisions dans `.claude/MEMORY.md` (section « Décisions ») — fait le 2026-11-30.
 - [x] Ajouter un `.gitattributes` (fins de ligne LF).
-- [x] Mettre à jour le « Point de reprise » de `.claude/MEMORY.md` (fait le 2026-11-27, branche `feature/03-install-prerequis`).
+- [x] Mettre à jour le « Point de reprise » de `.claude/MEMORY.md` (fait le 2026-11-30, branche `feature/01-claude-first-tests`).
 
 ## Étape 1 — Stack Docker de dev
 
