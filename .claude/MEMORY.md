@@ -4,6 +4,7 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
+2026-11-30, branche `feature/01-claude-first-tests` : étape 0 de `PLAN.md` terminée (instruments, public cible, langues). Prochaine étape : étape 1, stack Docker (agent `devops`).
 
 
 ## À faire
