@@ -37,7 +37,7 @@ D'après le point de reprise, l'étape 1 (stack Docker) est faite. La prochaine 
     -> mémorise l'état actuel pour une autre session
 ```
 
-### Etape 2
+### Etape 3
 
 branch `03-install-.dev-symfony`
 
@@ -73,3 +73,38 @@ docker compose up -d --build
     -> Garder dans .env.dev (Recommandé)
 
 Corrections appliquées
+
+### Etape 4
+
+branch `feature/04-install-bundles`
+
+### Action
+
+    claude
+    -> Rajoute moi au début du README.md les liens vers les localhost utilisables (nginx, phpmyadmin, mailpit), et les commandes principales de gestion de docker
+
+Le rajout est fait, je n'ai gardé qu'une partie des chemins
+
+Je vais créer des raccourcis dans `WSL`
+
+```bash
+nano ~/.bashrc
+
+# Ne rien effacer, rajouter en dehors des conditions (où il y a déjà des alias)
+
+alias dphp='docker compose exec php bash'
+alias dup='docker compose up -d --build'
+alias ddo='docker compose down'
+```
+
+Il faut fermer les invites de commandes, puis on peut tester les raccoourcis
+
+### Pour composer
+
+Il faut l'ouvrir via l'image PHP, donc :
+
+```bash
+dup # démarrage docker
+dphp # en rentre dans l'image PHP
+composer update
+```

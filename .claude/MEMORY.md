@@ -4,14 +4,14 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-2026-11-30, branche `feature/03-install-.dev-symfony` : étape 2 de `PLAN.md` terminée (squelette Symfony 7.4.25 `--webapp`, PHP 8.5.13, connecté à MariaDB et Mailpit ; `verificateur` OK, 0 test PHPUnit ; fiche `documentation-dev/2026-11-30_16-28_Etape-2-squelette-Symfony.md`). Squelette **non encore committé** à cette date (commit proposé dans la fiche). 2026-12-02, même branche : étape 2 revérifiée et 3 points ouverts tranchés (voir « Décisions » ; fiche `documentation-dev/2026-12-02_10-02_Points-ouverts-etape-2.md`). Prochaine étape : étape 3, installation des bundles (agent `dev-symfony`), sur une nouvelle branche après `/clear`.
+2026-12-02, branche `feature/04-install-bundles` : étape 3 de `PLAN.md` terminée (Vich 3.0, Liip 2.19, EasyAdmin 5.10, UX Twig/Live Component 3.8, Workflow 7.4, fixtures 4.3 + Foundry 2.17 ; `verificateur` OK, 0 test PHPUnit ; fiche `documentation-dev/2026-12-02_10-58_Etape-3-installation-bundles.md`). **Non encore committé** à cette date (commit proposé dans la fiche). `http://localhost:8000` répond 404 (aucune route sur `/`, attendu jusqu'à l'étape 6). Prochaine étape : étape 4, modèle de données (`architecte` → `dev-symfony` → `migrations` → `verificateur`), sur une nouvelle branche après `/clear`.
 
 ## À faire
 
 - [x] Créer la stack Docker de dev (`compose.yaml` : `nginx`, `php` 8.5-fpm, `database` MariaDB 11.4, `phpmyadmin`, `mailer` Mailpit) — agent `devops` (2026-11-30)
 - [ ] Épingler la version de l'image Mailpit (actuellement `axllent/mailpit:latest`)
 - [x] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony` (2026-11-30)
-- [ ] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry)
+- [x] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry) — agent `dev-symfony` (2026-12-02)
 - [ ] Rédiger `docs/devops/docker-setup.md` et `docs/architecture/overview.md` — agent `redacteur-docs`
 - [ ] Mettre en place la CI GitHub Actions (préproduction)
 
@@ -28,6 +28,8 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - Contrainte PHP : `composer.json` exige `"php": ">=8.5"` et fige `config.platform.php` à `8.5` (2026-12-02).
 - `strict_types` : `declare(strict_types=1);` aussi dans les fichiers de recettes Flex (`public/index.php`, `config/bundles.php`, `config/preload.php`). **`config/bundles.php` est réécrit par Flex à chaque ajout de bundle** : remettre la déclaration après chaque `composer require` d'un bundle. Seule exception : `config/reference.php`, régénéré automatiquement par Symfony (`cache:clear`), où la déclaration ne peut pas tenir (2026-12-02).
 - `APP_SECRET` : la valeur de dev aléatoire reste dans `.env.dev` (committé, recette Flex standard, sans valeur réelle) ; la production passera par une variable d'environnement ou les secrets Symfony (`secrets:set`) (2026-12-02).
+- Recettes Flex : `extra.symfony.allow-contrib: true` (recettes contrib nécessaires pour Vich et Liip) (2026-12-02).
+- Images : mapping Vich `products` → `public/uploads/products/` (`SmartUniqueNamer`, contenu ignoré par Git, dossier suivi via `.gitkeep`) ; filtres Liip `product_thumb` (300×300) et `product_large` (800×800), driver `gd`, cache `public/media/cache/` (2026-12-02).
 
 ## Points ouverts
 

@@ -13,7 +13,8 @@
 /public/assets/
 
 # Uploads produits (VichUploader) et miniatures (LiipImagine)
-/public/uploads/
+/public/uploads/products/*
+!/public/uploads/products/.gitkeep
 /public/media/
 
 # PHPUnit
@@ -25,3 +26,7 @@
 
 # AssetMapper : bibliothèques JS téléchargées (importmap:install)
 /assets/vendor/
+
+###> liip/imagine-bundle ###
+/public/media/cache/
+###< liip/imagine-bundle ###
