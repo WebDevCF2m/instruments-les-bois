@@ -122,3 +122,12 @@ branch `feature/05-datas-models`
     => Compte obligatoire (Recommandé) -> oui
     -> Benelux + France
     
+### Etape 5
+
+branch `feature/05-demo-and-datas`
+
+### Actions
+
+    claude
+    Passe à l'étape 5 : données de démo
+    
