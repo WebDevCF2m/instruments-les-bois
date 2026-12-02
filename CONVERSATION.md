@@ -35,4 +35,39 @@ D'après le point de reprise, l'étape 1 (stack Docker) est faite. La prochaine 
     => passe composer.json à php >=8.5
 
     -> mémorise l'état actuel pour une autre session
-    ```
+```
+
+### Etape 2
+
+branch `03-install-.dev-symfony`
+
+Lancement et fermeture de docker
+
+# Action
+
+    claude
+    -> vérifie si les images docker sont bien fermées
+    => oui
+    Je doute car elles semblent ouvertes
+
+Lancement des commandes manuelles dans WSL (sur la bonne branche)
+
+```bash
+# fermeture des images docker sans perte de données
+docker compose down
+```
+```bash
+# ouvertures des images avec mise à jour si nécessaire sans perte de données
+docker compose up -d --build
+```
+
+    claude
+    -> Vérifie et applique les installations de l'étape 2 du plan
+    Avant l'étape 3, .claude/MEMORY.md liste encore 3 points ouverts à trancher :
+    1. composer.json exige "php": ">=8.2". Faut-il l'aligner sur >=8.5 ?
+    2. declare(strict_types=1); manque dans public/index.php et config/*.php. On l'ajoute, ou on tolère ces fichiers générés ?
+    3. Le APP_SECRET de dev dans .env.dev est à valider.
+    -> oui, tranchons les 3 points ouverts
+    -> 8.2 => 8.5
+    -> Ajouter strict_types partout
+    -> Garder dans .env.dev (Recommandé)

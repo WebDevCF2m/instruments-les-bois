@@ -4,7 +4,7 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-2026-11-30, branche `feature/03-install-.dev-symfony` : étape 2 de `PLAN.md` terminée (squelette Symfony 7.4.25 `--webapp`, PHP 8.5.13, connecté à MariaDB et Mailpit ; `verificateur` OK, 0 test PHPUnit ; fiche `documentation-dev/2026-11-30_16-28_Etape-2-squelette-Symfony.md`). Squelette **non encore committé** à cette date (commit proposé dans la fiche). Avant l'étape 3, trancher les 3 « Points ouverts » (contrainte PHP de `composer.json`, `strict_types` des fichiers de recettes, `APP_SECRET` de `.env.dev`). Prochaine étape : étape 3, installation des bundles (agent `dev-symfony`), sur une nouvelle branche après `/clear`.
+2026-11-30, branche `feature/03-install-.dev-symfony` : étape 2 de `PLAN.md` terminée (squelette Symfony 7.4.25 `--webapp`, PHP 8.5.13, connecté à MariaDB et Mailpit ; `verificateur` OK, 0 test PHPUnit ; fiche `documentation-dev/2026-11-30_16-28_Etape-2-squelette-Symfony.md`). Squelette **non encore committé** à cette date (commit proposé dans la fiche). 2026-12-02, même branche : étape 2 revérifiée et 3 points ouverts tranchés (voir « Décisions » ; fiche `documentation-dev/2026-12-02_10-02_Points-ouverts-etape-2.md`). Prochaine étape : étape 3, installation des bundles (agent `dev-symfony`), sur une nouvelle branche après `/clear`.
 
 ## À faire
 
@@ -25,9 +25,10 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - Public cible : passionnés de musique et acheteurs d'instruments d'exception ; vente d'instruments et du matériel associé (source : README) (2026-11-30).
 - Langues de la future traduction : anglais et néerlandais (source : README) (2026-11-30).
 - Docker : conteneur `php` exécuté en `www-data` aligné sur UID/GID 1000 (fichiers générés appartenant à l'utilisateur WSL) ; `imagick` écarté (support PHP 8.5 incertain), `gd` suffit pour LiipImagine ; identifiants `DB_*` de dev par défaut dans `compose.yaml`, surchargeables (`.env.docker.example`) (2026-11-30).
+- Contrainte PHP : `composer.json` exige `"php": ">=8.5"` et fige `config.platform.php` à `8.5` (2026-12-02).
+- `strict_types` : `declare(strict_types=1);` aussi dans les fichiers de recettes Flex (`public/index.php`, `config/bundles.php`, `config/preload.php`). **`config/bundles.php` est réécrit par Flex à chaque ajout de bundle** : remettre la déclaration après chaque `composer require` d'un bundle. Seule exception : `config/reference.php`, régénéré automatiquement par Symfony (`cache:clear`), où la déclaration ne peut pas tenir (2026-12-02).
+- `APP_SECRET` : la valeur de dev aléatoire reste dans `.env.dev` (committé, recette Flex standard, sans valeur réelle) ; la production passera par une variable d'environnement ou les secrets Symfony (`secrets:set`) (2026-12-02).
 
 ## Points ouverts
 
-- `composer.json` exige `"php": ">=8.2"` (valeur du squelette) : l'aligner sur `>=8.5` (CLAUDE.md §2.2) ? (2026-11-30)
-- `public/index.php` et `config/*.php` (fichiers de recettes Flex) n'ont pas `declare(strict_types=1);` : les ajouter ou les tolérer comme fichiers générés ? (2026-11-30)
-- `.env.dev` (committable, recette Flex standard) contient un `APP_SECRET` de dev aléatoire : à valider avant commit (2026-11-30).
+- Automatiser le contrôle de `strict_types` (ex. PHP-CS-Fixer `declare_strict_types`, en excluant `config/reference.php`) pour ne pas dépendre d'une remise manuelle après Flex (2026-12-02).
