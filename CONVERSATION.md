@@ -71,3 +71,5 @@ docker compose up -d --build
     -> 8.2 => 8.5
     -> Ajouter strict_types partout
     -> Garder dans .env.dev (Recommandé)
+
+Corrections appliquées
