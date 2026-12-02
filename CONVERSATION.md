@@ -37,7 +37,7 @@ D'après le point de reprise, l'étape 1 (stack Docker) est faite. La prochaine 
     -> mémorise l'état actuel pour une autre session
 ```
 
-### Etape 3
+### Etape 2
 
 branch `03-install-.dev-symfony`
 
@@ -74,7 +74,7 @@ docker compose up -d --build
 
 Corrections appliquées
 
-### Etape 4
+## Etape 3
 
 branch `feature/04-install-bundles`
 
@@ -108,3 +108,17 @@ dup # démarrage docker
 dphp # en rentre dans l'image PHP
 composer update
 ```
+
+## Etape 4
+
+branch `feature/05-datas-models`
+
+### Actions
+
+    claude
+    => Passe à l'étape 4 : modèle de données
+    => Modèle de données : faut-il une entité Brand (marque : Buffet Crampon, Selmer, Yamaha…) à côté de Category ? Elle doit être tranchée avant la première migration.
+    -> oui
+    => Compte obligatoire (Recommandé) -> oui
+    -> Benelux + France
+    
