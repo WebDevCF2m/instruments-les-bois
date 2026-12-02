@@ -4,7 +4,7 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-2026-12-02, branche `feature/04-install-bundles` : étape 3 de `PLAN.md` terminée (Vich 3.0, Liip 2.19, EasyAdmin 5.10, UX Twig/Live Component 3.8, Workflow 7.4, fixtures 4.3 + Foundry 2.17 ; `verificateur` OK, 0 test PHPUnit ; fiche `documentation-dev/2026-12-02_10-58_Etape-3-installation-bundles.md`). **Non encore committé** à cette date (commit proposé dans la fiche). `http://localhost:8000` répond 404 (aucune route sur `/`, attendu jusqu'à l'étape 6). Prochaine étape : étape 4, modèle de données (`architecte` → `dev-symfony` → `migrations` → `verificateur`), sur une nouvelle branche après `/clear`.
+2026-12-02, branche `feature/05-datas-models` : étape 4 de `PLAN.md` terminée (ADR 0001 et `docs/architecture/database-schema.md` validés par l'utilisateur ; entités `User`, `Category`, `Brand`, `Product`, `Order`, `OrderItem`, `PostalAddress`, enum `OrderStatus` ; migration `Version20261202104101` appliquée en dev ; `verificateur` OK, 0 test PHPUnit ; fiche `documentation-dev/2026-12-02_11-42_Etape-4-modele-de-donnees.md`). Entités et migration **non encore committées** à cette date (docs déjà committées, `d209b68`). Workflow `order_process` et `security.yaml` volontairement non configurés (étapes 9 et 7). Prochaine étape : étape 5, données de démo (agent `testeur` : factories Foundry, story, tests unitaires du modèle), sur une nouvelle branche après `/clear`.
 
 ## À faire
 
@@ -12,6 +12,9 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 - [ ] Épingler la version de l'image Mailpit (actuellement `axllent/mailpit:latest`)
 - [x] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony` (2026-11-30)
 - [x] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry) — agent `dev-symfony` (2026-12-02)
+- [x] Modèle de données : entités, enum `OrderStatus`, migration initiale — agents `architecte`, `dev-symfony`, `migrations` (2026-12-02)
+- [ ] Tests unitaires du modèle : `Order::addItem()` (totaux, refus hors `cart`), `OrderItem::fromProduct()` (copie snapshot), survie de l'image d'un `OrderItem` au remplacement de l'image produit — agent `testeur` (étape 5)
+- [ ] Worker `messenger:consume async` dans la stack Docker (emails de confirmation via Messenger, ADR 0001) — agent `devops` (avant l'étape 10)
 - [ ] Rédiger `docs/devops/docker-setup.md` et `docs/architecture/overview.md` — agent `redacteur-docs`
 - [ ] Mettre en place la CI GitHub Actions (préproduction)
 
@@ -37,3 +40,4 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 ## Points ouverts
 
 - Automatiser le contrôle de `strict_types` (ex. PHP-CS-Fixer `declare_strict_types`, en excluant `config/reference.php`) pour ne pas dépendre d'une remise manuelle après Flex (2026-12-02).
+- `Order::setStatus()` est public (exigé par le `MethodMarkingStore`) mais réservé au workflow : prévoir un contrôle automatisé (PHPStan ou test d'architecture) interdisant tout appel hors workflow (2026-12-02).
