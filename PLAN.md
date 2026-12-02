@@ -18,32 +18,32 @@ Chaque étape indique l'agent à utiliser (voir `.claude/models.md`) et se termi
 
 Ces choix bloquent la suite du projet (modèle de données, fixtures, textes) : **à trancher avant l'étape 4**.
 
-- [ ] Choisir la **famille d'instruments** (remplacer `[VOTRE CHOIX]` dans le `README.md`).
-- [ ] Définir le **public cible**.
-- [ ] Lister les **langues étrangères** de la future traduction (peut attendre l'étape 13).
-- [ ] Reporter ces décisions dans `.claude/MEMORY.md` (section « Décisions »).
+- [x] Choisir la **famille d'instruments** : bois à anche simple, principalement clarinettes et saxophones.
+- [x] Définir le **public cible** : passionnés de musique et acheteurs d'instruments d'exception ; vente d'instruments et du matériel associé.
+- [x] Lister les **langues étrangères** de la future traduction : anglais et néerlandais.
+- [x] Reporter ces décisions dans `.claude/MEMORY.md` (section « Décisions ») — fait le 2026-11-30.
 - [x] Ajouter un `.gitattributes` (fins de ligne LF).
-- [x] Mettre à jour le « Point de reprise » de `.claude/MEMORY.md` (fait le 2026-11-27, branche `feature/03-install-prerequis`).
+- [x] Mettre à jour le « Point de reprise » de `.claude/MEMORY.md` (fait le 2026-11-30, branche `feature/01-claude-first-tests`).
 
 ## Étape 1 — Stack Docker de dev
 
 **Agent :** `devops` (Sonnet)
 
-- [ ] `compose.yaml` avec les 5 services : `nginx`, `php` (8.5-fpm), `database` (MariaDB 11.4), `phpmyadmin`, `mailer` (Mailpit).
-- [ ] Dossier `docker/` : `Dockerfile` PHP (extensions `intl`, `pdo_mysql`, `gd`/`imagick` pour Liip, `opcache`, Composer), configuration Nginx.
-- [ ] Volumes persistants pour la base, healthcheck MariaDB.
-- [ ] Ports : site `8000`, phpMyAdmin `8080`, Mailpit `8025`.
-- [ ] Attention WSL : travailler dans le système de fichiers Linux (`/home/...`), pas dans `/mnt/c/...` (performances et droits).
-- [ ] Vérification : `docker compose up -d --build` puis `docker compose ps` (tous les services `healthy` / `running`).
+- [x] `compose.yaml` avec les 5 services : `nginx`, `php` (8.5-fpm), `database` (MariaDB 11.4), `phpmyadmin`, `mailer` (Mailpit).
+- [x] Dossier `docker/` : `Dockerfile` PHP (extensions `intl`, `pdo_mysql`, `gd` pour Liip — `imagick` écarté, `opcache`, `zip`, Composer, Symfony CLI), configuration Nginx.
+- [x] Volumes persistants pour la base, healthcheck MariaDB.
+- [x] Ports : site `8000`, phpMyAdmin `8080`, Mailpit `8025`.
+- [x] Attention WSL : travailler dans le système de fichiers Linux (`/home/...`), pas dans `/mnt/c/...` (performances et droits).
+- [x] Vérification : `docker compose up -d --build` puis `docker compose ps` (tous les services `healthy` / `running`) — fait le 2026-11-30.
 
 ## Étape 2 — Squelette Symfony 7.4 LTS
 
 **Agent :** `dev-symfony` (Sonnet)
 
-- [ ] Générer le squelette `--webapp` **dans le conteneur `php`**.
-- [ ] Configurer `.env` / `.env.local` : `DATABASE_URL` (MariaDB 11.4), `MAILER_DSN` (Mailpit).
-- [ ] Vérifier que `http://localhost:8000` affiche la page d'accueil Symfony.
-- [ ] Ne jamais committer `.env.local` ni de secrets.
+- [x] Générer le squelette `--webapp` **dans le conteneur `php`** (Symfony 7.4.25, fait le 2026-11-30).
+- [x] Configurer `.env` / `.env.local` : `DATABASE_URL` (MariaDB 11.4), `MAILER_DSN` (Mailpit).
+- [x] Vérifier que `http://localhost:8000` affiche la page d'accueil Symfony.
+- [x] Ne jamais committer `.env.local` ni de secrets.
 
 ## Étape 3 — Installation des bundles
 
@@ -144,7 +144,7 @@ Ces choix bloquent la suite du projet (modèle de données, fixtures, textes) : 
 
 ## Plus tard
 
-- [ ] Traduction (Symfony Translation) dans les langues choisies à l'étape 0.
+- [ ] Traduction (Symfony Translation) en anglais et en néerlandais (choix de l'étape 0).
 - [ ] Passerelle Stripe en mode test (composant `Webhook`), derrière `PaymentGatewayInterface`.
 - [ ] Expédition simulée (transition `shipped`) et remboursements (`refunded`).
 - [ ] Production.

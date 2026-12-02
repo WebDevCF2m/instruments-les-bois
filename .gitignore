@@ -19,3 +19,9 @@
 # PHPUnit
 /.phpunit.cache/
 /phpunit.xml
+
+# Secrets chiffrés de production (clé de déchiffrement privée)
+/config/secrets/prod/prod.decrypt.private.php
+
+# AssetMapper : bibliothèques JS téléchargées (importmap:install)
+/assets/vendor/
