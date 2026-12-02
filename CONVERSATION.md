@@ -130,4 +130,5 @@ branch `feature/05-demo-and-datas`
 
     claude
     Passe à l'étape 5 : données de démo
-    
+    => c'est fait lance les tests
+    -> Mémorise où on en est pour une prochaine session
