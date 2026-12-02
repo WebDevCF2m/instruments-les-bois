@@ -37,7 +37,7 @@ D'après le point de reprise, l'étape 1 (stack Docker) est faite. La prochaine 
     -> mémorise l'état actuel pour une autre session
 ```
 
-### Etape 2
+### Etape 3
 
 branch `03-install-.dev-symfony`
 
@@ -73,3 +73,12 @@ docker compose up -d --build
     -> Garder dans .env.dev (Recommandé)
 
 Corrections appliquées
+
+### Etape 4
+
+branch `feature/04-install-bundles`
+
+### Action
+
+    claude
+    -> Rajoute moi au début du README.md les liens vers les localhost utilisables (nginx, phpmyadmin, mailpit), et les commandes principales de gestion de docker

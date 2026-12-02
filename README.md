@@ -1,5 +1,28 @@
 # TP-WEB2026-Symfony-With-Claude
 
+## Accès rapide (environnement de dev Docker)
+
+| Service | URL | Remarque |
+|---|---|---|
+| Site Symfony (Nginx) | <http://localhost:8000> | port surchargeable via `NGINX_PORT` |
+| phpMyAdmin | <http://localhost:8080> | connexion automatique en `root` ; port via `PMA_PORT` |
+| Mailpit (emails capturés) | <http://localhost:8025> | SMTP `mailer:1025` interne au réseau Docker ; port via `MAILPIT_PORT` |
+
+### Commandes Docker principales
+
+À lancer depuis la racine du projet (dans WSL) :
+
+```bash
+# Construire et démarrer la stack en arrière-plan
+docker compose up -d --build
+
+# Arrêter et supprimer les conteneurs (les données MariaDB sont conservées dans le volume)
+docker compose down
+
+# Ouvrir un shell dans le conteneur php
+docker compose exec php bash
+```
+
 Création d'un site d'e-commerce sur les instruments de musique de type bois à anche simple.
 
 ## Projet instruments de musique
