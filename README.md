@@ -21,6 +21,15 @@ docker compose down
 
 # Ouvrir un shell dans le conteneur php
 docker compose exec php bash
+
+```
+
+ou les raccourcis depuis `WSL` (voir `nano ~/.bashrc`)
+
+```bash
+alias dphp='docker compose exec php bash'
+alias dup='docker compose up -d --build'
+alias ddo='docker compose down'
 ```
 
 Création d'un site d'e-commerce sur les instruments de musique de type bois à anche simple.
