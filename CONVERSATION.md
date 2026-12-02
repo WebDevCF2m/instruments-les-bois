@@ -1,6 +1,6 @@
 # Conversation entre Claude et moi
 
-[Retour au README.md]
+[Retour au README.md](README.md)
 
 Claude ne suit pas ce fichier.
 
